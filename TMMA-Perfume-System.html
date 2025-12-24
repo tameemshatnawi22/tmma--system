@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TM MA — نظام مبيعات العطور</title>
+  <style>
+    :root{
+      --bg:#070a0f;
+      --panel:rgba(16,22,32,.82);
+      --panel2:rgba(10,14,22,.72);
+      --muted:rgba(148,163,184,.18);
+      --muted2:rgba(148,163,184,.26);
+      --text:#f5f7fb;
+      --sub:#cbd5e1;
+      --accent:#d4af37;
+      --accent2:#00d1ff;
+      --green:#22c55e;
+      --danger:#ef4444;
+      --warn:#f59e0b;
+      --shadow: 0 18px 60px rgba(0,0,0,.55);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      color:var(--text);
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,"Noto Naskh Arabic UI","Noto Sans Arabic","Tajawal",Arial,sans-serif;
+      background:
+        radial-gradient(1200px 700px at 90% -10%, rgba(212,175,55,.18), transparent 60%),
+        radial-gradient(900px 500px at 10% 0%, rgba(0,209,255,.14), transparent 55%),
+        linear-gradient(180deg, var(--bg), #0b1220 60%, #070a0f);
+      overflow-x:hidden;
+      position:relative;
+    }
+    body::before{
+      content:"";
+      position:fixed; inset:0;
+      pointer-events:none;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
+      mix-blend-mode:overlay;
+      opacity:.55;
+    }
+    .container{max-width:1200px;margin:auto;padding:18px}
+    header{
+      display:flex; align-items:center; justify-content:space-between; gap:14px;
+      padding:14px 14px;
+      margin:10px 0 14px;
+      border:1px solid var(--muted);
+      background:linear-gradient(180deg, rgba(19,26,40,.66), rgba(10,14,22,.55));
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+    .brand{display:flex; align-items:center; gap:12px}
+    .logo{
+      width:54px;height:54px;border-radius:16px;
+      border:1px solid var(--muted2);
+      background:
+        radial-gradient(16px 16px at 30% 25%, rgba(212,175,55,.75), transparent 60%),
+        radial-gradient(22px 22px at 70% 70%, rgba(0,209,255,.55), transparent 62%),
+        linear-gradient(180deg, rgba(212,175,55,.25), rgba(0,209,255,.12));
+      display:grid; place-items:center;
+      box-shadow:0 0 0 3px rgba(212,175,55,.12);
+      position:relative;
+      overflow:hidden;
+    }
+    .logo span{
+      font-weight:900; letter-spacing:.8px;
+      font-size:14px;
+      color:rgba(255,255,255,.92);
+      text-shadow:0 10px 25px rgba(0,0,0,.6);
+    }
+    h1{margin:0;font-size:20px;letter-spacing:.4px}
+    .hint{color:var(--sub); opacity:.85; font-size:13px; margin-top:2px}
+    .rightHead{
+      display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      border:1px solid var(--muted2);
+      padding:8px 10px; border-radius:999px;
+      background:rgba(15,20,30,.55);
+      color:var(--sub);
+      font-size:12px;
+    }
+    .pill strong{color:var(--text)}
+    .tabs{
+      display:flex; gap:8px; flex-wrap:wrap;
+      margin:10px 0 14px;
+    }
+    .tab{
+      border:1px solid var(--muted2);
+      background:rgba(14,18,28,.55);
+      color:var(--sub);
+      padding:10px 12px;
+      border-radius:14px;
+      cursor:pointer;
+      transition:.2s;
+      font-weight:800;
+    }
+    .tab:hover{transform:translateY(-1px)}
+    .tab.active{
+      background:linear-gradient(180deg, rgba(212,175,55,.18), rgba(14,18,28,.6));
+      border-color:rgba(212,175,55,.35);
+      color:var(--text);
+      box-shadow:0 10px 26px rgba(212,175,55,.12);
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+    }
+    @media (max-width:980px){ .grid{grid-template-columns:1fr} }
+    .card{
+      background:linear-gradient(180deg, var(--panel), var(--panel2));
+      border:1px solid var(--muted);
+      border-radius: var(--radius);
+      padding:14px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+    .card h2{
+      margin:0 0 10px;
+      font-size:16px;
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+    }
+    .card h2 small{color:var(--sub); font-weight:600}
+    .toolbar{
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+      margin:10px 0 14px;
+    }
+    .btn{
+      border:none;
+      background:linear-gradient(180deg, rgba(212,175,55,.95), rgba(212,175,55,.72));
+      color:#0b0f13;
+      padding:10px 12px;
+      border-radius:14px;
+      font-weight:900;
+      cursor:pointer;
+      transition:.2s;
+      box-shadow:0 10px 26px rgba(212,175,55,.18);
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn.alt{
+      background:linear-gradient(180deg, rgba(0,209,255,.92), rgba(0,209,255,.6));
+      color:#041018;
+      box-shadow:0 10px 26px rgba(0,209,255,.12);
+    }
+    .btn.ghost{
+      background:transparent;
+      border:1px solid var(--muted2);
+      color:var(--sub);
+      box-shadow:none;
+      font-weight:800;
+    }
+    .btn.danger{
+      background:linear-gradient(180deg, rgba(239,68,68,.95), rgba(239,68,68,.7));
+      color:white;
+      box-shadow:0 10px 26px rgba(239,68,68,.16);
+    }
+    .row{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+    .row-3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px}
+    @media (max-width:720px){ .row, .row-3{grid-template-columns:1fr} }
+    label{display:flex; flex-direction:column; gap:6px; color:var(--sub); font-size:13px}
+    input, select, textarea{
+      width:100%;
+      background:rgba(9,12,18,.72);
+      color:var(--text);
+      padding:10px 12px;
+      border:1px solid var(--muted2);
+      border-radius:14px;
+      outline:none;
+    }
+    textarea{min-height:70px; resize:vertical}
+    .kpi{
+      display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px;
+    }
+    @media (max-width:980px){ .kpi{grid-template-columns:repeat(2,minmax(0,1fr))} }
+    .kpi .box{
+      border:1px solid var(--muted);
+      background:rgba(10,14,22,.55);
+      border-radius:16px;
+      padding:12px;
+    }
+    .kpi .box .t{color:var(--sub); font-size:12px}
+    .kpi .box .v{font-size:18px; font-weight:900; margin-top:4px}
+    .kpi .box .s{color:var(--sub); font-size:12px; opacity:.85; margin-top:2px}
+    table{width:100%; border-collapse:separate; border-spacing:0 8px}
+    thead th{
+      text-align:right; padding:6px 8px;
+      font-size:12px; color:var(--sub);
+    }
+    tbody tr{
+      background:rgba(12,16,26,.55);
+      border:1px solid var(--muted2);
+    }
+    tbody td{
+      padding:10px 8px;
+      border-top:1px solid var(--muted2);
+      border-bottom:1px solid var(--muted2);
+      vertical-align:top;
+    }
+    tbody tr td:first-child{border-top-right-radius:14px;border-bottom-right-radius:14px}
+    tbody tr td:last-child{border-top-left-radius:14px;border-bottom-left-radius:14px}
+    .tag{
+      display:inline-flex; gap:6px; align-items:center;
+      padding:4px 8px;
+      border-radius:999px;
+      font-size:12px;
+      border:1px solid var(--muted2);
+      color:var(--sub);
+      background:rgba(10,14,22,.35);
+      white-space:nowrap;
+    }
+    .tag.ok{border-color:rgba(34,197,94,.35); color:#bbf7d0}
+    .tag.warn{border-color:rgba(245,158,11,.35); color:#fde68a}
+    .tag.bad{border-color:rgba(239,68,68,.35); color:#fecaca}
+    .actions{display:flex; gap:8px; flex-wrap:wrap}
+    .small{padding:7px 10px; border-radius:12px; font-weight:900; font-size:12px}
+    .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}
+    .muted{color:var(--sub); opacity:.9}
+    .hidden{display:none !important}
+    .divider{
+      height:1px; background:var(--muted);
+      margin:10px 0;
+    }
+    .inline{
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+    }
+    .notice{
+      border:1px dashed rgba(212,175,55,.35);
+      background:rgba(212,175,55,.08);
+      padding:10px 12px;
+      border-radius:16px;
+      color:var(--sub);
+      font-size:13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo" title="TM MA">
+          <span>TM MA</span>
+        </div>
+        <div>
+          <h1>TM MA — نظام مبيعات العطور</h1>
+          <div class="hint">مخزون + واردات/صادرات + خصومات + ديون · حفظ محلي على هذا الجهاز</div>
+        </div>
+      </div>
+
+      <div class="rightHead">
+        <div class="pill">📦 أصناف: <strong id="pCount">0</strong></div>
+        <div class="pill">🧾 عمليات بيع: <strong id="sCount">0</strong></div>
+        <div class="pill">💳 ديون مفتوحة: <strong id="dCount">0</strong></div>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab active" data-view="dash">لوحة التحكم</button>
+      <button class="tab" data-view="products">المنتجات (العطور/الأحجام)</button>
+      <button class="tab" data-view="inventory">الواردات/المخزون</button>
+      <button class="tab" data-view="sales">المبيعات (الصادرات)</button>
+      <button class="tab" data-view="debts">الديون/الدفعات</button>
+      <button class="tab" data-view="settings">إعدادات/نسخ احتياطي</button>
+    </div>
+
+    <!-- DASH -->
+    <section id="view-dash">
+      <div class="card">
+        <h2>ملخص سريع <small class="muted">الإجمالي</small></h2>
+        <div class="kpi">
+          <div class="box">
+            <div class="t">إجمالي المبيعات (قيمة البيع)</div>
+            <div class="v" id="k_sales_total">0 JD</div>
+            <div class="s">يشمل الكاش + الدين (قيمة الفاتورة)</div>
+          </div>
+          <div class="box">
+            <div class="t">الكاش المستلم فعليًا</div>
+            <div class="v" id="k_cash_total">0 JD</div>
+            <div class="s">كاش + دفعات الديون</div>
+          </div>
+          <div class="box">
+            <div class="t">الديون المتبقية</div>
+            <div class="v" id="k_debt_out">0 JD</div>
+            <div class="s">المتبقي على الزباين</div>
+          </div>
+          <div class="box">
+            <div class="t">الربح التقريبي</div>
+            <div class="v" id="k_profit">0 JD</div>
+            <div class="s">بيع - تكلفة (حسب التكلفة المسجلة لكل حجم)</div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="row">
+          <div class="notice">
+            <div style="font-weight:900; color:var(--text); margin-bottom:4px;">معلومة مهمة</div>
+            الربح التقريبي يعتمد على <span class="mono">تكلفة كل حجم</span>. إذا ما دخلت تكلفة للوحدة، الربح رح يكون أقل دقة.
+          </div>
+          <div class="notice">
+            <div style="font-weight:900; color:var(--text); margin-bottom:4px;">تنبيه مخزون</div>
+            رح يطلع لك أصناف مخزونها قليل (تقدر تغيّر الحد من الإعدادات).
+          </div>
+        </div>
+      </div>
+
+      <div class="grid" style="margin-top:14px">
+        <div class="card">
+          <h2>أصناف مخزونها قليل <small class="muted" id="lowStockHint"></small></h2>
+          <table>
+            <thead>
+              <tr>
+                <th>العطر</th>
+                <th>الحجم</th>
+                <th>المخزون</th>
+                <th>سعر البيع</th>
+              </tr>
+            </thead>
+            <tbody id="lowStockBody"></tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h2>آخر 8 مبيعات <small class="muted">سريعة</small></h2>
+          <table>
+            <thead>
+              <tr>
+                <th>التاريخ</th>
+                <th>العطر/الحجم</th>
+                <th>الكمية</th>
+                <th>الإجمالي</th>
+                <th>الدفع</th>
+              </tr>
+            </thead>
+            <tbody id="lastSalesBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="view-products" class="hidden">
+      <div class="grid">
+        <div class="card">
+          <h2>إضافة عطر جديد <small class="muted">النوع الأساسي</small></h2>
+          <form id="productForm">
+            <div class="row">
+              <label>اسم العطر
+                <input id="p_name" required placeholder="مثال: Acqua di Gio" />
+              </label>
+              <label>البراند / ملاحظة
+                <input id="p_brand" placeholder="اختياري" />
+              </label>
+            </div>
+            <label>وصف/ملاحظات
+              <textarea id="p_note" placeholder="اختياري: نسخة/مواصفات/إلخ"></textarea>
+            </label>
+            <div class="inline" style="margin-top:10px">
+              <button class="btn" type="submit">➕ إضافة العطر</button>
+              <button class="btn ghost" type="reset">تفريغ</button>
+            </div>
+            <div class="hint" id="p_hint" style="margin-top:8px"></div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>إضافة حجم (Variant) لعطر <small class="muted">سعر/تكلفة/مخزون</small></h2>
+          <form id="variantForm">
+            <div class="row">
+              <label>اختر العطر
+                <select id="v_product" required></select>
+              </label>
+              <label>الحجم
+                <input id="v_size" required placeholder="مثال: 50ml / 100ml / 10ml" />
+              </label>
+            </div>
+            <div class="row-3">
+              <label>سعر البيع (JD)
+                <input id="v_price" required type="number" min="0" step="0.01" placeholder="مثال: 25" />
+              </label>
+              <label>تكلفة الوحدة (JD)
+                <input id="v_cost" type="number" min="0" step="0.01" placeholder="مثال: 12" />
+              </label>
+              <label>المخزون الحالي
+                <input id="v_stock" required type="number" min="0" step="1" value="0" />
+              </label>
+            </div>
+            <div class="inline" style="margin-top:10px">
+              <button class="btn alt" type="submit">➕ إضافة الحجم</button>
+              <button class="btn ghost" type="reset">تفريغ</button>
+            </div>
+            <div class="hint" id="v_hint" style="margin-top:8px"></div>
+          </form>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:14px">
+        <h2>قائمة العطور والأحجام <small class="muted">تعديل أسعار/حذف/عرض مخزون</small></h2>
+
+        <div class="toolbar">
+          <input id="prodSearch" placeholder="بحث: اسم العطر/الحجم" style="max-width:280px" />
+          <button class="btn ghost" id="expandAll">توسيع الكل</button>
+          <button class="btn ghost" id="collapseAll">طيّ الكل</button>
+        </div>
+
+        <div id="productsList"></div>
+      </div>
+    </section>
+
+    <!-- INVENTORY -->
+    <section id="view-inventory" class="hidden">
+      <div class="grid">
+        <div class="card">
+          <h2>واردات (إدخال مخزون) <small class="muted">يزيد المخزون + يسجل تكلفة</small></h2>
+          <form id="importForm">
+            <div class="row">
+              <label>اختر الحجم (Variant)
+                <select id="i_variant" required></select>
+              </label>
+              <label>التاريخ
+                <input id="i_date" type="date" required />
+              </label>
+            </div>
+            <div class="row-3">
+              <label>الكمية الداخلة
+                <input id="i_qty" type="number" min="1" step="1" required value="1" />
+              </label>
+              <label>تكلفة الوحدة (JD)
+                <input id="i_cost" type="number" min="0" step="0.01" placeholder="لو اختلفت عن المسجلة" />
+              </label>
+              <label>مجموع التكلفة (يحسب)
+                <input id="i_total" type="number" readonly />
+              </label>
+            </div>
+            <label>المورد / ملاحظة
+              <input id="i_note" placeholder="اختياري: اسم المورد/فاتورة..." />
+            </label>
+            <div class="inline" style="margin-top:10px">
+              <button class="btn" type="submit">⬆️ تسجيل وارد</button>
+              <button class="btn ghost" type="reset">تفريغ</button>
+            </div>
+            <div class="hint" id="i_hint" style="margin-top:8px"></div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>تعديل سريع <small class="muted">سعر/مخزون/تكلفة</small></h2>
+          <div class="notice" style="margin-bottom:10px">
+            اختر Variant ثم عدّل القيم. مناسب لتصحيح أرقام أو تحديث الأسعار.
+          </div>
+          <form id="quickEditForm">
+            <label>اختر الحجم (Variant)
+              <select id="q_variant" required></select>
+            </label>
+            <div class="row-3">
+              <label>سعر البيع (JD)
+                <input id="q_price" type="number" min="0" step="0.01" />
+              </label>
+              <label>تكلفة الوحدة (JD)
+                <input id="q_cost" type="number" min="0" step="0.01" />
+              </label>
+              <label>المخزون
+                <input id="q_stock" type="number" min="0" step="1" />
+              </label>
+            </div>
+            <div class="inline" style="margin-top:10px">
+              <button class="btn alt" type="submit">💾 حفظ التعديلات</button>
+            </div>
+            <div class="hint" id="q_hint" style="margin-top:8px"></div>
+          </form>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:14px">
+        <h2>سجل الواردات <small class="muted">آخر 50 عملية</small></h2>
+        <table>
+          <thead>
+            <tr>
+              <th>التاريخ</th>
+              <th>العطر/الحجم</th>
+              <th>الكمية</th>
+              <th>تكلفة الوحدة</th>
+              <th>الإجمالي</th>
+              <th>ملاحظة</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="importsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SALES -->
+    <section id="view-sales" class="hidden">
+      <div class="grid">
+        <div class="card">
+          <h2>عملية بيع <small class="muted">خصم + كاش/دين</small></h2>
+          <form id="saleForm">
+            <div class="row">
+              <label>اختر الحجم (Variant)
+                <select id="s_variant" required></select>
+              </label>
+              <label>التاريخ
+                <input id="s_date" type="date" required />
+              </label>
+            </div>
+
+            <div class="row-3">
+              <label>الكمية
+                <input id="s_qty" type="number" min="1" step="1" required value="1" />
+              </label>
+              <label>سعر الوحدة (JD)
+                <input id="s_unitPrice" type="number" min="0" step="0.01" />
+              </label>
+              <label>إجمالي قبل الخصم
+                <input id="s_beforeDisc" type="number" readonly />
+              </label>
+            </div>
+
+            <div class="row-3">
+              <label>خصم (٪)
+                <input id="s_discPct" type="number" min="0" max="100" step="0.01" value="0" />
+              </label>
+              <label>خصم (مبلغ JD)
+                <input id="s_discAmt" type="number" min="0" step="0.01" value="0" />
+              </label>
+              <label>الإجمالي النهائي
+                <input id="s_total" type="number" readonly />
+              </label>
+            </div>
+
+            <div class="row">
+              <label>طريقة الدفع
+                <select id="s_payType" required>
+                  <option value="cash">كاش</option>
+                  <option value="debt">دين</option>
+                </select>
+              </label>
+              <label>اسم الزبون (للدين أو للتوثيق)
+                <input id="s_customer" placeholder="مثال: أحمد" />
+              </label>
+            </div>
+
+            <div class="row" id="debtBox" style="display:none">
+              <label>المدفوع الآن (JD)
+                <input id="s_paidNow" type="number" min="0" step="0.01" value="0" />
+              </label>
+              <label>المتبقي دين (يحسب)
+                <input id="s_debtLeft" type="number" readonly />
+              </label>
+            </div>
+
+            <label>ملاحظة
+              <input id="s_note" placeholder="اختياري" />
+            </label>
+
+            <div class="inline" style="margin-top:10px">
+              <button class="btn" type="submit">✅ تسجيل البيع</button>
+              <button class="btn ghost" type="reset">تفريغ</button>
+            </div>
+            <div class="hint" id="s_hint" style="margin-top:8px"></div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>آخر 50 مبيعة <small class="muted">حذف</small></h2>
+          <div class="toolbar">
+            <input id="salesSearch" placeholder="بحث: عطر/حجم/زبون" style="max-width:320px" />
+            <button class="btn ghost" id="salesAll">الكل</button>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>التاريخ</th>
+                <th>العطر/الحجم</th>
+                <th>كمية</th>
+                <th>خصم</th>
+                <th>الإجمالي</th>
+                <th>الدفع</th>
+                <th>زبون</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="salesBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEBTS -->
+    <section id="view-debts" class="hidden">
+      <div class="grid">
+        <div class="card">
+          <h2>قائمة الديون <small class="muted">حسب الزبون</small></h2>
+          <div class="toolbar">
+            <input id="debtSearch" placeholder="بحث: اسم الزبون" style="max-width:280px" />
+            <button class="btn ghost" id="debtsRefresh">تحديث</button>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>الزبون</th>
+                <th>إجمالي الدين</th>
+                <th>مدفوع</th>
+                <th>المتبقي</th>
+                <th>آخر حركة</th>
+              </tr>
+            </thead>
+            <tbody id="debtsBody"></tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h2>تسديد دفعة <small class="muted">Payment</small></h2>
+          <form id="payForm">
+            <label>اختر الزبون
+              <select id="pay_customer" required></select>
+            </label>
+            <div class="row">
+              <label>تاريخ الدفعة
+                <input id="pay_date" type="date" required />
+              </label>
+              <label>المبلغ (JD)
+                <input id="pay_amount" type="number" min="0.01" step="0.01" required />
+              </label>
+            </div>
+            <label>ملاحظة
+              <input id="pay_note" placeholder="اختياري" />
+            </label>
+            <div class="inline" style="margin-top:10px">
+              <button class="btn alt" type="submit">💳 تسجيل دفعة</button>
+            </div>
+            <div class="hint" id="pay_hint" style="margin-top:8px"></div>
+          </form>
+
+          <div class="divider"></div>
+
+          <h2>تفاصيل زبون <small class="muted">مبيعات دين + دفعات</small></h2>
+          <div class="toolbar">
+            <select id="detail_customer" style="max-width:260px"></select>
+            <button class="btn ghost" id="openCustomer">عرض</button>
+          </div>
+
+          <div id="customerDetails" class="notice">اختر زبون لعرض تفاصيله.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="view-settings" class="hidden">
+      <div class="card">
+        <h2>نسخ احتياطي واستيراد <small class="muted">JSON / CSV</small></h2>
+        <div class="toolbar">
+          <button class="btn" id="exportJson">⬇️ تصدير JSON</button>
+          <label style="max-width:340px">
+            استيراد JSON
+            <input id="importFile" type="file" accept="application/json" />
+          </label>
+          <button class="btn alt" id="exportCsvSales">⬇︎ CSV المبيعات</button>
+          <button class="btn ghost" id="exportCsvProducts">⬇︎ CSV المنتجات</button>
+          <button class="btn danger" id="wipeAll">🗑 حذف كل البيانات</button>
+        </div>
+
+        <div class="divider"></div>
+
+        <h2>إعدادات عامة <small class="muted">حد المخزون القليل</small></h2>
+        <form id="settingsForm">
+          <div class="row">
+            <label>حد المخزون القليل
+              <input id="lowStockThreshold" type="number" min="0" step="1" />
+            </label>
+            <label>البراند
+              <input value="TM MA" disabled />
+            </label>
+          </div>
+          <div class="inline" style="margin-top:10px">
+            <button class="btn alt" type="submit">💾 حفظ الإعدادات</button>
+          </div>
+          <div class="hint" id="set_hint" style="margin-top:8px"></div>
+        </form>
+
+        <div class="divider"></div>
+
+        <div class="notice">
+          كل شيء محفوظ داخل <span class="mono">LocalStorage</span> على نفس الجهاز/المتصفح.
+        </div>
+      </div>
+    </section>
+
+    <div class="hint" style="margin:14px 4px 4px;">
+      © TM MA · إصدار تجريبي داخلي (Offline)
+    </div>
+  </div>
+
+<script>
+const STORE_KEY = "tmma.perfume.pos.v1";
+const $ = (id)=>document.getElementById(id);
+const fmt = (n)=> new Intl.NumberFormat('ar-JO',{minimumFractionDigits:0, maximumFractionDigits:2}).format(Number(n||0));
+const todayStr = ()=> new Date().toISOString().slice(0,10);
+const uid = ()=> (crypto?.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2));
+function esc(s){ return String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c])) }
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    if(!raw) return seed();
+    const st = JSON.parse(raw);
+    return normalize(st);
+  }catch{
+    return seed();
+  }
+}
+function saveState(){ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
+function seed(){
+  return normalize({ products:[], imports:[], sales:[], payments:[], settings:{lowStockThreshold:3} });
+}
+function normalize(st){
+  st.products ||= []; st.imports ||= []; st.sales ||= []; st.payments ||= [];
+  st.settings ||= {lowStockThreshold:3};
+  if(typeof st.settings.lowStockThreshold !== "number") st.settings.lowStockThreshold = 3;
+  return st;
+}
+let state = loadState();
+
+/* Tabs */
+const tabs = [...document.querySelectorAll(".tab")];
+const views = {
+  dash: $("view-dash"),
+  products: $("view-products"),
+  inventory: $("view-inventory"),
+  sales: $("view-sales"),
+  debts: $("view-debts"),
+  settings: $("view-settings"),
+};
+tabs.forEach(t=>{
+  t.addEventListener("click", ()=>{
+    tabs.forEach(x=>x.classList.remove("active"));
+    t.classList.add("active");
+    const v = t.dataset.view;
+    Object.values(views).forEach(el=>el.classList.add("hidden"));
+    views[v].classList.remove("hidden");
+    refreshAll();
+  });
+});
+
+function allVariants(){
+  const list = [];
+  for(const p of state.products){
+    for(const v of (p.variants||[])){
+      list.push({
+        productId:p.id, productName:p.name, brand:p.brand||"",
+        variantId:v.id, size:v.size,
+        price:Number(v.price||0), cost:Number(v.cost||0), stock:Number(v.stock||0)
+      });
+    }
+  }
+  return list;
+}
+function findVariant(variantId){
+  for(const p of state.products){
+    const v = (p.variants||[]).find(x=>x.id===variantId);
+    if(v) return {p,v};
+  }
+  return null;
+}
+
+function fillProductSelect(){
+  const sel = $("v_product");
+  sel.innerHTML = "";
+  for(const p of state.products){
+    const opt = document.createElement("option");
+    opt.value = p.id;
+    opt.textContent = p.name;
+    sel.appendChild(opt);
+  }
+  $("pCount").textContent = state.products.length;
+}
+function fillVariantSelects(){
+  const vars = allVariants();
+  ["i_variant","q_variant","s_variant"].map($).forEach(s=>{
+    s.innerHTML = "";
+    for(const x of vars){
+      const opt = document.createElement("option");
+      opt.value = x.variantId;
+      opt.textContent = `${x.productName} — ${x.size} (مخزون: ${x.stock})`;
+      s.appendChild(opt);
+    }
+  });
+  if(vars.length) setVariantDerivedFields();
+}
+
+function calcSaleTotal(before, discPct, discAmt){
+  const b = Number(before||0);
+  const p = Math.max(0, Math.min(100, Number(discPct||0)));
+  const a = Math.max(0, Number(discAmt||0));
+  let t = b - (b*(p/100)) - a;
+  if(t < 0) t = 0;
+  return Number(t.toFixed(2));
+}
+
+function getDebtCustomers(){
+  const debtSales = state.sales.filter(s=>s.payType==="debt");
+  const map = new Map();
+  for(const s of debtSales){
+    const name = (s.customer||"").trim() || "غير مسمّى";
+    const obj = map.get(name) || {name, totalDebt:0, paidOnSales:0, lastDate:""};
+    obj.totalDebt += Number(s.total||0);
+    obj.paidOnSales += Number(s.paidNow||0);
+    if(!obj.lastDate || (s.date||"") > obj.lastDate) obj.lastDate = s.date||"";
+    map.set(name, obj);
+  }
+  const payMap = new Map();
+  for(const p of state.payments){
+    const name = (p.customer||"").trim() || "غير مسمّى";
+    payMap.set(name, (payMap.get(name)||0) + Number(p.amount||0));
+  }
+  const out = [];
+  for(const obj of map.values()){
+    const extraPaid = payMap.get(obj.name)||0;
+    const paid = obj.paidOnSales + extraPaid;
+    const remaining = Math.max(0, obj.totalDebt - paid);
+    out.push({name:obj.name, total:Number(obj.totalDebt.toFixed(2)), paid:Number(paid.toFixed(2)), out:Number(remaining.toFixed(2)), lastDate:obj.lastDate});
+  }
+  return out;
+}
+function fillDebtCustomersSelects(){
+  const customers = getDebtCustomers().filter(c=>c.total>0);
+  const names = customers.map(c=>c.name).sort((a,b)=>a.localeCompare(b,'ar'));
+  const paySel = $("pay_customer");
+  const detSel = $("detail_customer");
+  paySel.innerHTML = ""; detSel.innerHTML = "";
+  for(const name of names){
+    const o1 = document.createElement("option"); o1.value=name; o1.textContent=name; paySel.appendChild(o1);
+    const o2 = document.createElement("option"); o2.value=name; o2.textContent=name; detSel.appendChild(o2);
+  }
+}
+
+function computeKPIs(){
+  const salesTotal = state.sales.reduce((a,s)=>a+Number(s.total||0),0);
+  const cashFromSales = state.sales.filter(s=>s.payType==="cash").reduce((a,s)=>a+Number(s.total||0),0);
+  const paidNowOnDebtSales = state.sales.filter(s=>s.payType==="debt").reduce((a,s)=>a+Number(s.paidNow||0),0);
+  const payments = state.payments.reduce((a,p)=>a+Number(p.amount||0),0);
+  const cashTotal = cashFromSales + paidNowOnDebtSales + payments;
+  const debts = getDebtCustomers();
+  const debtOut = debts.reduce((a,d)=>a+Number(d.out||0),0);
+  let profit = 0;
+  for(const s of state.sales){
+    const found = findVariant(s.variantId);
+    const cost = found ? Number(found.v.cost||0) : 0;
+    const qty = Number(s.qty||0);
+    profit += (Number(s.total||0) - cost*qty);
+  }
+  return {salesTotal, cashTotal, debtOut, profit};
+}
+
+function renderDash(){
+  const k = computeKPIs();
+  $("k_sales_total").textContent = `${fmt(k.salesTotal)} JD`;
+  $("k_cash_total").textContent = `${fmt(k.cashTotal)} JD`;
+  $("k_debt_out").textContent = `${fmt(k.debtOut)} JD`;
+  $("k_profit").textContent = `${fmt(k.profit)} JD`;
+
+  $("sCount").textContent = state.sales.length;
+  $("dCount").textContent = getDebtCustomers().filter(x=>x.out>0).length;
+
+  const th = Number(state.settings.lowStockThreshold||0);
+  $("lowStockHint").textContent = `الحد الحالي: ${th}`;
+  const low = allVariants().filter(v=>v.stock <= th).sort((a,b)=>a.stock-b.stock).slice(0,20);
+  const b = $("lowStockBody");
+  b.innerHTML = low.length ? "" : `<tr><td colspan="4" class="muted">لا يوجد.</td></tr>`;
+  for(const x of low){
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${esc(x.productName)}</td>
+      <td><span class="tag warn">${esc(x.size)}</span></td>
+      <td><span class="tag ${x.stock===0?'bad':'warn'}">${x.stock}</span></td>
+      <td>${fmt(x.price)} JD</td>
+    `;
+    b.appendChild(tr);
+  }
+
+  const last = [...state.sales].sort((a,b)=> (b.date||"").localeCompare(a.date||"")).slice(0,8);
+  const sb = $("lastSalesBody");
+  sb.innerHTML = last.length ? "" : `<tr><td colspan="5" class="muted">لا يوجد مبيعات بعد.</td></tr>`;
+  for(const s of last){
+    const f = findVariant(s.variantId);
+    const name = f ? `${f.p.name} — ${f.v.size}` : "Variant محذوف";
+    const payTag = s.payType==="cash"
+      ? `<span class="tag ok">كاش</span>`
+      : `<span class="tag warn">دين</span>`;
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${esc(s.date||"")}</td>
+      <td>${esc(name)}</td>
+      <td>${Number(s.qty||0)}</td>
+      <td>${fmt(s.total||0)} JD</td>
+      <td>${payTag}</td>
+    `;
+    sb.appendChild(tr);
+  }
+}
+
+function renderVariantsTable(p, variants){
+  if(!variants.length) return `<div class="notice">لا توجد أحجام لهذا العطر بعد.</div>`;
+  let html = `
+  <table>
+    <thead>
+      <tr>
+        <th>الحجم</th>
+        <th>سعر البيع</th>
+        <th>التكلفة</th>
+        <th>المخزون</th>
+        <th>إجراءات</th>
+      </tr>
+    </thead>
+    <tbody>
+  `;
+  for(const v of variants){
+    const stock = Number(v.stock||0);
+    const cls = stock===0 ? "bad" : (stock <= Number(state.settings.lowStockThreshold||0) ? "warn" : "ok");
+    html += `
+      <tr>
+        <td><span class="tag">${esc(v.size)}</span></td>
+        <td><input class="mono" data-field="price" data-vid="${v.id}" type="number" step="0.01" min="0" value="${Number(v.price||0)}"></td>
+        <td><input class="mono" data-field="cost"  data-vid="${v.id}" type="number" step="0.01" min="0" value="${Number(v.cost||0)}"></td>
+        <td>
+          <div class="inline">
+            <input class="mono" style="max-width:110px" data-field="stock" data-vid="${v.id}" type="number" step="1" min="0" value="${stock}">
+            <span class="tag ${cls}">حالة</span>
+          </div>
+        </td>
+        <td class="actions">
+          <button class="btn alt small" data-vact="saveVar" data-vid="${v.id}">حفظ</button>
+          <button class="btn ghost small" data-vact="stockPlus" data-vid="${v.id}">+1</button>
+          <button class="btn ghost small" data-vact="stockMinus" data-vid="${v.id}">-1</button>
+          <button class="btn danger small" data-vact="delVar" data-vid="${v.id}">حذف</button>
+        </td>
+      </tr>
+    `;
+  }
+  html += `</tbody></table>`;
+  return html;
+}
+
+function renderProducts(){
+  fillProductSelect();
+  const q = ($("prodSearch").value||"").trim();
+  const wrap = $("productsList");
+  wrap.innerHTML = "";
+  if(!state.products.length){
+    wrap.innerHTML = `<div class="notice">ابدأ بإضافة عطر، ثم أضف أحجامه (Variants).</div>`;
+    return;
+  }
+  for(const p of state.products){
+    const variants = (p.variants||[]);
+    const matchProduct = (p.name + " " + (p.brand||"") + " " + (p.note||"")).includes(q);
+    const filteredVariants = q ? variants.filter(v=> (p.name + " " + v.size).includes(q)) : variants;
+    if(q && !matchProduct && filteredVariants.length===0) continue;
+
+    const card = document.createElement("div");
+    card.className = "card";
+    card.style.margin = "12px 0";
+    card.innerHTML = `
+      <h2>
+        <span>🧴 ${esc(p.name)} <small class="muted">${esc(p.brand||"")}</small></span>
+        <span class="inline">
+          <span class="tag">${variants.length} أحجام</span>
+          <button class="btn ghost small" data-act="toggle" data-pid="${p.id}">توسيع/طيّ</button>
+          <button class="btn danger small" data-act="delProduct" data-pid="${p.id}">حذف العطر</button>
+        </span>
+      </h2>
+      ${p.note ? `<div class="hint">${esc(p.note)}</div>` : ""}
+      <div class="divider"></div>
+      <div data-box="variants" data-pid="${p.id}">
+        ${renderVariantsTable(p, filteredVariants)}
+      </div>
+    `;
+    wrap.appendChild(card);
+  }
+
+  wrap.querySelectorAll("button[data-act]").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      const act = btn.dataset.act;
+      const pid = btn.dataset.pid;
+      if(act==="toggle"){
+        const box = wrap.querySelector(`[data-box="variants"][data-pid="${pid}"]`);
+        box.classList.toggle("hidden");
+      }
+      if(act==="delProduct"){
+        const p = state.products.find(x=>x.id===pid);
+        if(!p) return;
+        if(confirm(`حذف العطر "${p.name}"؟ سيتم حذف كل أحجامه أيضًا.`)){
+          const vids = (p.variants||[]).map(v=>v.id);
+          state.imports = state.imports.filter(i=>!vids.includes(i.variantId));
+          state.sales = state.sales.filter(s=>!vids.includes(s.variantId));
+          state.products = state.products.filter(x=>x.id!==pid);
+          saveState(); refreshAll();
+        }
+      }
+    });
+  });
+
+  wrap.querySelectorAll("button[data-vact]").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      const vact = btn.dataset.vact;
+      const vid = btn.dataset.vid;
+      const found = findVariant(vid);
+      if(!found) return;
+      const {p,v} = found;
+
+      if(vact==="delVar"){
+        if(confirm(`حذف الحجم ${p.name} — ${v.size}؟`)){
+          p.variants = (p.variants||[]).filter(x=>x.id!==vid);
+          state.imports = state.imports.filter(i=>i.variantId!==vid);
+          state.sales = state.sales.filter(s=>s.variantId!==vid);
+          saveState(); refreshAll();
+        }
+      }
+      if(vact==="saveVar"){
+        const price = Number(document.querySelector(`input[data-field="price"][data-vid="${vid}"]`).value||0);
+        const cost  = Number(document.querySelector(`input[data-field="cost"][data-vid="${vid}"]`).value||0);
+        const stock = Number(document.querySelector(`input[data-field="stock"][data-vid="${vid}"]`).value||0);
+        v.price = price; v.cost = cost; v.stock = stock;
+        saveState(); refreshAll();
+      }
+      if(vact==="stockPlus" || vact==="stockMinus"){
+        const delta = vact==="stockPlus" ? 1 : -1;
+        v.stock = Math.max(0, Number(v.stock||0) + delta);
+        saveState(); refreshAll();
+      }
+    });
+  });
+}
+
+function renderImports(){
+  const body = $("importsBody");
+  const list = [...state.imports].sort((a,b)=> (b.date||"").localeCompare(a.date||"")).slice(0,50);
+  body.innerHTML = list.length ? "" : `<tr><td colspan="7" class="muted">لا يوجد واردات بعد.</td></tr>`;
+  for(const i of list){
+    const f = findVariant(i.variantId);
+    const name = f ? `${f.p.name} — ${f.v.size}` : "Variant محذوف";
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${esc(i.date||"")}</td>
+      <td>${esc(name)}</td>
+      <td>${Number(i.qty||0)}</td>
+      <td>${fmt(i.cost||0)} JD</td>
+      <td>${fmt(i.total||0)} JD</td>
+      <td>${esc(i.note||"")}</td>
+      <td><button class="btn danger small" data-delimp="${i.id}">حذف</button></td>
+    `;
+    body.appendChild(tr);
+  }
+  body.querySelectorAll("button[data-delimp]").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      const id = btn.dataset.delimp;
+      const imp = state.imports.find(x=>x.id===id);
+      if(!imp) return;
+      if(confirm("حذف عملية الوارد؟ (لن يرجّع المخزون تلقائيًا)")){
+        state.imports = state.imports.filter(x=>x.id!==id);
+        saveState(); refreshAll();
+      }
+    });
+  });
+}
+
+function renderSales(){
+  const body = $("salesBody");
+  const q = ($("salesSearch").value||"").trim();
+  let list = [...state.sales].sort((a,b)=> (b.date||"").localeCompare(a.date||"")).slice(0,50);
+  if(q){
+    list = list.filter(s=>{
+      const f = findVariant(s.variantId);
+      const name = f ? `${f.p.name} ${f.v.size}` : "";
+      return (name + " " + (s.customer||"") + " " + (s.note||"")).includes(q);
+    });
+  }
+  body.innerHTML = list.length ? "" : `<tr><td colspan="8" class="muted">لا يوجد.</td></tr>`;
+  for(const s of list){
+    const f = findVariant(s.variantId);
+    const name = f ? `${f.p.name} — ${f.v.size}` : "Variant محذوف";
+    const discTxt = `${fmt(s.discPct||0)}% + ${fmt(s.discAmt||0)} JD`;
+    const payTag = s.payType==="cash"
+      ? `<span class="tag ok">كاش</span>`
+      : `<span class="tag warn">دين (${fmt(s.debtLeft||0)} JD)</span>`;
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${esc(s.date||"")}</td>
+      <td>${esc(name)}</td>
+      <td>${Number(s.qty||0)}</td>
+      <td class="mono">${discTxt}</td>
+      <td>${fmt(s.total||0)} JD</td>
+      <td>${payTag}</td>
+      <td>${esc(s.customer||"")}</td>
+      <td><button class="btn danger small" data-delsale="${s.id}">حذف</button></td>
+    `;
+    body.appendChild(tr);
+  }
+  body.querySelectorAll("button[data-delsale]").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      const id = btn.dataset.delsale;
+      if(confirm("حذف عملية البيع؟ (لن يرجّع المخزون تلقائيًا)")){
+        state.sales = state.sales.filter(x=>x.id!==id);
+        saveState(); refreshAll();
+      }
+    });
+  });
+}
+
+function renderDebts(){
+  const body = $("debtsBody");
+  const q = ($("debtSearch").value||"").trim();
+  let list = getDebtCustomers().filter(x=>x.total>0);
+  if(q) list = list.filter(x=>x.name.includes(q));
+  list.sort((a,b)=> (b.out||0) - (a.out||0));
+  body.innerHTML = list.length ? "" : `<tr><td colspan="5" class="muted">لا يوجد ديون.</td></tr>`;
+  for(const d of list){
+    const cls = d.out===0 ? "ok" : "warn";
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${esc(d.name)}</td>
+      <td>${fmt(d.total)} JD</td>
+      <td>${fmt(d.paid)} JD</td>
+      <td><span class="tag ${cls}">${fmt(d.out)} JD</span></td>
+      <td>${esc(d.lastDate||"")}</td>
+    `;
+    body.appendChild(tr);
+  }
+}
+
+$("productForm").addEventListener("submit", (e)=>{
+  e.preventDefault();
+  const name = $("p_name").value.trim();
+  if(!name) return;
+  const exists = state.products.some(p=>p.name===name);
+  if(exists){ $("p_hint").textContent = "⚠️ هذا العطر موجود مسبقًا."; return; }
+  state.products.push({ id:uid(), name, brand:$("p_brand").value.trim(), note:$("p_note").value.trim(), variants:[] });
+  saveState(); e.target.reset(); $("p_hint").textContent = "✅ تم إضافة العطر."; refreshAll();
+});
+
+$("variantForm").addEventListener("submit", (e)=>{
+  e.preventDefault();
+  const pid = $("v_product").value;
+  const p = state.products.find(x=>x.id===pid);
+  if(!p) return;
+  const size = $("v_size").value.trim();
+  const price = Number($("v_price").value||0);
+  const cost  = Number($("v_cost").value||0);
+  const stock = Number($("v_stock").value||0);
+  if(!size || price<0 || stock<0) return;
+  const dup = (p.variants||[]).some(v=>v.size===size);
+  if(dup){ $("v_hint").textContent = "⚠️ هذا الحجم موجود لهذا العطر."; return; }
+  p.variants.push({ id:uid(), size, price, cost, stock });
+  saveState(); e.target.reset(); $("v_hint").textContent = "✅ تم إضافة الحجم."; refreshAll();
+});
+
+function derivedImportCost(){
+  const vid = $("i_variant").value;
+  const f = findVariant(vid);
+  return f ? Number(f.v.cost||0) : 0;
+}
+function calcImportTotal(){
+  const qty = Number($("i_qty").value||0);
+  const cost = Number($("i_cost").value || derivedImportCost());
+  $("i_total").value = Number((qty*cost).toFixed(2));
+}
+function setVariantDerivedFields(){
+  const vidI = $("i_variant").value;
+  const fI = findVariant(vidI);
+  if(fI) $("i_cost").placeholder = `المسجلة: ${Number(fI.v.cost||0)} JD`;
+  calcImportTotal();
+
+  const vidS = $("s_variant").value;
+  const fS = findVariant(vidS);
+  if(fS) $("s_unitPrice").value = Number(fS.v.price||0);
+  recalcSale();
+
+  const vidQ = $("q_variant").value;
+  const fQ = findVariant(vidQ);
+  if(fQ){
+    $("q_price").value = Number(fQ.v.price||0);
+    $("q_cost").value  = Number(fQ.v.cost||0);
+    $("q_stock").value = Number(fQ.v.stock||0);
+  }
+}
+["i_variant","i_qty","i_cost"].forEach(id=> $(id).addEventListener("input", calcImportTotal));
+$("i_variant").addEventListener("change", setVariantDerivedFields);
+
+$("importForm").addEventListener("submit", (e)=>{
+  e.preventDefault();
+  const vid = $("i_variant").value;
+  const f = findVariant(vid);
+  if(!f){ $("i_hint").textContent = "⚠️ اختر Variant صحيح."; return; }
+  const date = $("i_date").value;
+  const qty = Math.max(1, Number($("i_qty").value||1));
+  const cost = ($("i_cost").value !== "") ? Number($("i_cost").value) : Number(f.v.cost||0);
+  const total = Number((qty*cost).toFixed(2));
+  const note = $("i_note").value.trim();
+  if($("i_cost").value !== "") f.v.cost = cost;
+  f.v.stock = Number(f.v.stock||0) + qty;
+  state.imports.push({ id:uid(), date, variantId:vid, qty, cost, total, note });
+  saveState(); e.target.reset(); $("i_date").value=todayStr(); $("i_hint").textContent="✅ تم تسجيل الوارد وزيادة المخزون."; refreshAll();
+});
+
+$("q_variant").addEventListener("change", setVariantDerivedFields);
+$("quickEditForm").addEventListener("submit", (e)=>{
+  e.preventDefault();
+  const vid = $("q_variant").value;
+  const f = findVariant(vid);
+  if(!f) return;
+  f.v.price = Number($("q_price").value||0);
+  f.v.cost  = Number($("q_cost").value||0);
+  f.v.stock = Number($("q_stock").value||0);
+  saveState(); $("q_hint").textContent="✅ تم حفظ التعديلات."; refreshAll();
+});
+
+function recalcSale(){
+  const vid = $("s_variant").value;
+  const f = findVariant(vid);
+  const qty = Math.max(1, Number($("s_qty").value||1));
+  const unit = Number($("s_unitPrice").value || (f?Number(f.v.price||0):0));
+  const before = Number((qty*unit).toFixed(2));
+  $("s_beforeDisc").value = before;
+  const dp = Number($("s_discPct").value||0);
+  const da = Number($("s_discAmt").value||0);
+  const total = calcSaleTotal(before, dp, da);
+  $("s_total").value = total;
+  const payType = $("s_payType").value;
+  const paidNow = Math.max(0, Number($("s_paidNow").value||0));
+  if(payType==="debt"){
+    $("debtBox").style.display = "grid";
+    const left = Math.max(0, total - paidNow);
+    $("s_debtLeft").value = Number(left.toFixed(2));
+  }else{
+    $("debtBox").style.display = "none";
+    $("s_paidNow").value = 0;
+    $("s_debtLeft").value = 0;
+  }
+}
+["s_variant","s_qty","s_unitPrice","s_discPct","s_discAmt","s_payType","s_paidNow"].forEach(id=>{
+  $(id).addEventListener("input", recalcSale);
+  $(id).addEventListener("change", recalcSale);
+});
+
+$("saleForm").addEventListener("submit", (e)=>{
+  e.preventDefault();
+  const vid = $("s_variant").value;
+  const f = findVariant(vid);
+  if(!f){ $("s_hint").textContent="⚠️ اختر Variant صحيح."; return; }
+  const date = $("s_date").value;
+  const qty = Math.max(1, Number($("s_qty").value||1));
+  const unitPrice = Number($("s_unitPrice").value || f.v.price || 0);
+  if(Number(f.v.stock||0) < qty){
+    $("s_hint").textContent = `⚠️ المخزون غير كافي. المتوفر: ${Number(f.v.stock||0)}`;
+    return;
+  }
+  const beforeDisc = Number($("s_beforeDisc").value||0);
+  const discPct = Number($("s_discPct").value||0);
+  const discAmt = Number($("s_discAmt").value||0);
+  const total = Number($("s_total").value||0);
+  const payType = $("s_payType").value;
+  const customer = $("s_customer").value.trim();
+  const paidNow = payType==="debt" ? Math.max(0, Number($("s_paidNow").value||0)) : 0;
+  const debtLeft = payType==="debt" ? Math.max(0, Number($("s_debtLeft").value||0)) : 0;
+  const note = $("s_note").value.trim();
+
+  f.v.stock = Number(f.v.stock||0) - qty;
+  state.sales.push({ id:uid(), date, variantId:vid, qty, unitPrice, beforeDisc, discPct, discAmt, total, payType,
+    customer: customer || (payType==="debt" ? "غير مسمّى" : ""),
+    paidNow, debtLeft, note
+  });
+  saveState();
+  e.target.reset();
+  $("s_date").value=todayStr();
+  $("s_discPct").value=0; $("s_discAmt").value=0; $("s_paidNow").value=0;
+  $("s_hint").textContent="✅ تم تسجيل البيع وتحديث المخزون.";
+  refreshAll();
+});
+
+$("salesSearch").addEventListener("input", renderSales);
+$("salesAll").addEventListener("click", ()=>{ $("salesSearch").value=""; renderSales(); });
+
+$("payForm").addEventListener("submit", (e)=>{
+  e.preventDefault();
+  const customer = $("pay_customer").value;
+  const date = $("pay_date").value;
+  const amount = Number($("pay_amount").value||0);
+  if(amount<=0) return;
+  state.payments.push({ id:uid(), customer, date, amount, note:$("pay_note").value.trim() });
+  saveState(); e.target.reset(); $("pay_date").value=todayStr(); $("pay_hint").textContent="✅ تم تسجيل الدفعة."; refreshAll();
+});
+
+function showCustomerDetails(name){
+  const debts = getDebtCustomers();
+  const d = debts.find(x=>x.name===name);
+  if(!d){ $("customerDetails").innerHTML = `<div>لا يوجد بيانات للزبون.</div>`; return; }
+  const debtSales = state.sales.filter(s=>s.payType==="debt" && ((s.customer||"").trim()||"غير مسمّى")===name)
+    .sort((a,b)=> (b.date||"").localeCompare(a.date||"")).slice(0,15);
+  const pays = state.payments.filter(p=>((p.customer||"").trim()||"غير مسمّى")===name)
+    .sort((a,b)=> (b.date||"").localeCompare(a.date||"")).slice(0,15);
+
+  let html = `
+    <div class="inline" style="justify-content:space-between; margin-bottom:8px">
+      <div><strong>${esc(name)}</strong></div>
+      <div class="inline">
+        <span class="tag">الإجمالي: ${fmt(d.total)} JD</span>
+        <span class="tag ok">مدفوع: ${fmt(d.paid)} JD</span>
+        <span class="tag warn">متبقي: ${fmt(d.out)} JD</span>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div style="font-weight:900; margin-bottom:6px">مبيعات الدين</div>
+  `;
+  if(!debtSales.length){
+    html += `<div class="muted">لا يوجد.</div>`;
+  }else{
+    html += `<table><thead><tr><th>تاريخ</th><th>العطر/الحجم</th><th>كمية</th><th>الإجمالي</th><th>مدفوع</th><th>متبقي</th></tr></thead><tbody>`;
+    for(const s of debtSales){
+      const f = findVariant(s.variantId);
+      const label = f ? `${f.p.name} — ${f.v.size}` : "Variant محذوف";
+      html += `<tr><td>${esc(s.date||"")}</td><td>${esc(label)}</td><td>${Number(s.qty||0)}</td><td>${fmt(s.total||0)} JD</td><td>${fmt(s.paidNow||0)} JD</td><td>${fmt(s.debtLeft||0)} JD</td></tr>`;
+    }
+    html += `</tbody></table>`;
+  }
+  html += `<div class="divider"></div><div style="font-weight:900; margin-bottom:6px">الدفعات</div>`;
+  if(!pays.length){
+    html += `<div class="muted">لا يوجد.</div>`;
+  }else{
+    html += `<table><thead><tr><th>تاريخ</th><th>المبلغ</th><th>ملاحظة</th></tr></thead><tbody>`;
+    for(const p of pays){
+      html += `<tr><td>${esc(p.date||"")}</td><td>${fmt(p.amount||0)} JD</td><td>${esc(p.note||"")}</td></tr>`;
+    }
+    html += `</tbody></table>`;
+  }
+  $("customerDetails").innerHTML = html;
+}
+$("openCustomer").addEventListener("click", ()=>{
+  const name = $("detail_customer").value;
+  if(name) showCustomerDetails(name);
+});
+
+$("debtSearch").addEventListener("input", renderDebts);
+$("debtsRefresh").addEventListener("click", refreshAll);
+
+$("expandAll").addEventListener("click", ()=>{
+  document.querySelectorAll('[data-box="variants"]').forEach(x=>x.classList.remove("hidden"));
+});
+$("collapseAll").addEventListener("click", ()=>{
+  document.querySelectorAll('[data-box="variants"]').forEach(x=>x.classList.add("hidden"));
+});
+$("prodSearch").addEventListener("input", renderProducts);
+
+/* Settings */
+$("settingsForm").addEventListener("submit", (e)=>{
+  e.preventDefault();
+  const v = Number($("lowStockThreshold").value||0);
+  state.settings.lowStockThreshold = Math.max(0, Math.floor(v));
+  saveState();
+  $("set_hint").textContent = "✅ تم حفظ الإعدادات.";
+  refreshAll();
+});
+
+/* Export / Import */
+$("exportJson").addEventListener("click", ()=>{
+  const blob = new Blob([JSON.stringify(state,null,2)], {type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `tmma-backup-${todayStr()}.json`;
+  a.click();
+});
+$("importFile").addEventListener("change", async (e)=>{
+  const file = e.target.files?.[0];
+  if(!file) return;
+  try{
+    const txt = await file.text();
+    const data = JSON.parse(txt);
+    state = normalize(data);
+    saveState();
+    alert("✅ تم الاستيراد بنجاح.");
+    refreshAll();
+  }catch(err){
+    alert("فشل الاستيراد: " + err.message);
+  }finally{
+    e.target.value = "";
+  }
+});
+function downloadCSV(filename, rows){
+  const csv = rows.map(r=> r.map(x=>`"${String(x??"").replace(/"/g,'""')}"`).join(",")).join("\n");
+  const blob = new Blob(["\uFEFF"+csv], {type:"text/csv;charset=utf-8;"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+}
+$("exportCsvSales").addEventListener("click", ()=>{
+  const rows = [["date","product","size","qty","unitPrice","beforeDisc","discPct","discAmt","total","payType","customer","paidNow","debtLeft","note"]];
+  for(const s of state.sales){
+    const f = findVariant(s.variantId);
+    rows.push([s.date, f?f.p.name:"", f?f.v.size:"", s.qty, s.unitPrice, s.beforeDisc, s.discPct, s.discAmt, s.total, s.payType, s.customer, s.paidNow, s.debtLeft, s.note]);
+  }
+  downloadCSV("tmma-sales.csv", rows);
+});
+$("exportCsvProducts").addEventListener("click", ()=>{
+  const rows = [["product","brand","size","price","cost","stock"]];
+  for(const p of state.products){
+    for(const v of (p.variants||[])){
+      rows.push([p.name, p.brand||"", v.size, v.price, v.cost, v.stock]);
+    }
+  }
+  downloadCSV("tmma-products.csv", rows);
+});
+$("wipeAll").addEventListener("click", ()=>{
+  if(confirm("تحذير: حذف كل البيانات من هذا الجهاز؟")){
+    state = seed();
+    saveState();
+    refreshAll();
+  }
+});
+
+/* Init */
+$("i_date").value = todayStr();
+$("s_date").value = todayStr();
+$("pay_date").value = todayStr();
+$("lowStockThreshold").value = state.settings.lowStockThreshold;
+
+function calcImportTotal(){
+  const qty = Number($("i_qty").value||0);
+  const vid = $("i_variant").value;
+  const f = findVariant(vid);
+  const baseCost = f ? Number(f.v.cost||0) : 0;
+  const cost = Number($("i_cost").value || baseCost);
+  $("i_total").value = Number((qty*cost).toFixed(2));
+}
+$("i_qty").addEventListener("input", calcImportTotal);
+$("i_cost").addEventListener("input", calcImportTotal);
+
+function refreshAll(){
+  $("pCount").textContent = state.products.length;
+  $("sCount").textContent = state.sales.length;
+  $("dCount").textContent = getDebtCustomers().filter(x=>x.out>0).length;
+
+  fillProductSelect();
+  fillVariantSelects();
+  fillDebtCustomersSelects();
+
+  setVariantDerivedFields();
+  $("lowStockThreshold").value = state.settings.lowStockThreshold;
+
+  renderDash();
+  renderProducts();
+  renderImports();
+  renderSales();
+  renderDebts();
+}
+
+refreshAll();
+</script>
+</body>
+</html>
